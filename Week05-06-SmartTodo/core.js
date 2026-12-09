@@ -398,8 +398,13 @@ function openReclassifyDialog() {
   candidates.forEach(({ todo, result }) => {
     const li = document.createElement('li');
     const id = 'rc-' + todo.id;
-    li.innerHTML = `<input type="checkbox" id="${id}" checked data-id="${todo.id}" data-to="${result.category}">
-      <label for="${id}"><b></b><span class="arrow"></span></label>`;
+    // [보완 2026-12] 값은 HTML 문자열에 끼워 넣지 않고 속성으로만 넣는다 (가져온 JSON 의 id 가 HTML 로 해석되는 것 방지)
+    li.innerHTML = '<input type="checkbox" checked><label><b></b><span class="arrow"></span></label>';
+    const cb = li.querySelector('input');
+    cb.id = id;
+    cb.dataset.id = todo.id;
+    cb.dataset.to = result.category;
+    li.querySelector('label').htmlFor = id;
     li.querySelector('b').textContent = todo.text;
     li.querySelector('.arrow').textContent = `${todo.category} → ${result.category}`;
     list.appendChild(li);
@@ -508,7 +513,8 @@ function importJSON(file) {
       todos = list
         .filter((t) => t && typeof t.text === 'string')
         .map((t, i) => ({
-          id: t.id || Date.now() + i,
+          // [보완 2026-12] id 는 숫자만 받는다. 다른 코드가 Number(id) 로 비교하고, 문자열 id 는 화면에 HTML 로 섞일 수 있었다
+          id: Number.isFinite(t.id) ? t.id : Date.now() + i,
           text: t.text,
           category: CATEGORIES.includes(t.category) ? t.category : '개인',
           done: Boolean(t.done),
