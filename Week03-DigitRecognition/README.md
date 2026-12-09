@@ -5,12 +5,60 @@
 마우스로 그린 0~9 숫자를 신경망이 인식해 **예측 숫자, 신뢰도, 0~9별 확률 막대**를 보여 주는 프로그램입니다.
 MNIST 데이터세트(28×28 흑백 손글씨 숫자 7만 장)로 학습한 784 → 128 → 10 신경망을 쓰며, Claude Code로 **데스크톱 버전**과 **웹 버전**을 나누어 만들었습니다.
 
+**실습 화면과 시연 영상**
+
+| 대표 실습 화면 | 시연 영상 |
+|:---:|:---|
+| <img src="screenshots/web_03_digit3_live.png" alt="숫자 실시간 인식 (웹)" width="280"> | **V3 · 숫자 실시간 인식 (웹)** — `촬영 예정`<br>장면: 3과 7을 그리며 획마다 예측·확률 막대가 바뀌는 모습<br>저장 경로: `Week03-DigitRecognition/media/demo-web.mp4` (15~30초, .mp4 H.264, 10MB 이하) |
+| <img src="screenshots/desktop_03_digit3_result.png" alt="데스크톱 첫 실행" width="180"> | **V4 · 데스크톱 첫 실행** — `촬영 예정`<br>장면: bat 더블 클릭 → MNIST 학습 진행 → 숫자 인식 → Ctrl+Z<br>저장 경로: `Week03-DigitRecognition/media/demo-desktop.mp4` (15~30초, .mp4 H.264, 10MB 이하) |
+
+문서: [PRD.md](PRD.md)(요구사항) · [PROMPTS.md](PROMPTS.md)(프롬프트) · [SCREENSHOTS.md](SCREENSHOTS.md)(실행 화면 11장) · [CLAUDE.md](CLAUDE.md)(작업 규칙) · [TROUBLESHOOTING.md](TROUBLESHOOTING.md)(문제 해결)
+
+## 교수님 실행 가이드 (단계별)
+
+**사전 요구사항** 웹 버전은 브라우저만 있으면 됩니다. 데스크톱 버전은 Windows + Python 3.10 이상(설치할 때 **Add python.exe to PATH** 체크)과, 처음 실행할 때 MNIST(약 11MB)를 받을 인터넷 연결이 필요합니다.
+**진입점** 웹 [`web_version/index.html`](web_version/index.html) · [GitHub Pages](https://racoon809.github.io/AI-Application-Practice/Week03-DigitRecognition/web_version/) / 데스크톱 [`desktop_version/run_digit_recognition.bat`](desktop_version/run_digit_recognition.bat)
+
+**A. 웹 버전 (먼저 권장, 설치 없음)**
+
+1. `web_version/index.html`을 더블 클릭합니다. 하단에 `MNIST test accuracy: 98.14%`가 보이면 준비 완료입니다.
+2. 아무것도 그리지 않고 **[Recognize]** → 안내 문구가 나옵니다.
+3. 흰 캔버스에 숫자를 그립니다. 획마다 예측 숫자·신뢰도·확률 막대가 바뀝니다.
+4. **[Clear]**(`Esc`)로 지우고 다른 숫자를 그려 봅니다.
+
+| 1. 첫 화면 | 2. 빈 캔버스 | 3. 숫자 3 | 4. 숫자 1 |
+|:---:|:---:|:---:|:---:|
+| ![웹 1](screenshots/web_01_initial.png) | ![웹 2](screenshots/web_02_empty_warning.png) | ![웹 3](screenshots/web_03_digit3_live.png) | ![웹 4](screenshots/web_04_digit1.png) |
+
+모바일 화면: <img src="screenshots/web_05_mobile_digit7.png" alt="모바일 7" width="140">
+
+**B. 데스크톱 버전 (Python)**
+
+1. `desktop_version` 폴더에서 **처음 한 번** `install_requirements.bat`을 더블 클릭합니다.
+2. `run_digit_recognition.bat`을 더블 클릭합니다. 첫 실행이면 MNIST를 받아 학습합니다(약 40초, 진행 상황이 창에 표시됨).
+3. 안내 문구가 `Draw a digit and click 'Recognize'`로 바뀌면 숫자를 그립니다.
+4. `Ctrl+Z`로 마지막 획을 지우면 남은 획으로 다시 예측합니다. `Enter` 인식, `Esc` 지우기.
+5. 작게, 구석에 그려도 인식되는지 봅니다.
+
+| 2. 준비 완료 | 3. 숫자 3 (99.98%) | 4. Undo 후 재예측 |
+|:---:|:---:|:---:|
+| <img src="screenshots/desktop_01_ready.png" alt="준비" width="190"> | <img src="screenshots/desktop_03_digit3_result.png" alt="3" width="190"> | <img src="screenshots/desktop_04_undo_stroke.png" alt="Undo" width="190"> |
+| **빈 화면 경고** | **숫자 7 (99.99%)** | **5. 작은 4 (98.46%)** |
+| <img src="screenshots/desktop_02_empty_warning.png" alt="경고" width="190"> | <img src="screenshots/desktop_05_digit7_result.png" alt="7" width="190"> | <img src="screenshots/desktop_06_small_digit4.png" alt="작은 4" width="190"> |
+
+> 데스크톱 스크린샷은 MNIST를 받을 수 없는 환경에서 찍어, **웹 버전의 학습 가중치(`model.js`)를 임시 복사본에서 데스크톱 형식으로 변환해** 실행했습니다. 저장소 파일은 그대로입니다. 실행이 안 되면 [TROUBLESHOOTING.md](TROUBLESHOOTING.md)를 보세요.
+
+**C. 테스트 (선택)** `Week03-DigitRecognition` 폴더에서 `pip install -r requirements.txt` → `python -m pytest -q` → **50 passed** (일치 테스트 7개는 Playwright·Chromium이 있을 때 실행)
+
 ## 폴더 구조
 
 ```
 Week03-DigitRecognition/
 ├── README.md                        이 문서
 ├── CLAUDE.md                        공통 규칙 (/init 생성 + # 으로 추가한 규칙)
+├── PRD.md · PROMPTS.md              요구사항 · 사용한 프롬프트
+├── SCREENSHOTS.md · screenshots/    실행 화면 (desktop_*.png, web_*.png)
+├── TROUBLESHOOTING.md               실행 문제 해결
 ├── requirements.txt                 두 버전 공통 라이브러리
 ├── pytest.ini                       테스트 두 폴더를 한 번에 실행
 ├── .gitignore                       학습 캐시 제외
@@ -59,6 +107,7 @@ python --version
 4. 처음 실행하면 MNIST를 내려받아 `mnist.npz`로 저장하고 모델을 학습합니다. 진행 상황이 창에 표시되며, 끝나면 바로 그릴 수 있습니다. 두 번째부터는 저장된 가중치를 써서 바로 열립니다.
 
 `run_digit_recognition.bat`이 알아서 해 주는 일
+
 - 실행 위치와 상관없이 배치 파일이 있는 폴더로 이동 (`cd /d "%~dp0"`)
 - `python`이 없으면 `py -3`를 찾아 사용, 둘 다 없으면 설치 안내 후 멈춤
 - numpy·Pillow가 없으면 `install_requirements.bat`을 자동 호출
@@ -144,29 +193,15 @@ pip install -r requirements.txt
 (`venv/`는 루트 `.gitignore`로 제외됩니다.)
 
 ## 실습 과정 (사용한 프롬프트)
-```
-손글씨로 숫자를 입력하면 이것을 인식하는 코드를 만들어서 실행해 줘. 모든 코드와 주석을 영어로 작성해 줘.
-```
-```
-숫자 인식 프로그램을 윈도우 탐색기에서 클릭해서 실행할 수 있게 해 줘.
-```
-```
-/init
-```
-```
-# 앞으로 만드는 모든 파일은 날짜와 시간을 주석으로 표시해 줘.
-```
-```
-손글씨 인식 프로그램을 웹 버전과 데스크톱 버전으로 나누어 개발하고 싶어. web_version과 desktop_version 폴더를 만들고, 각 폴더에 해당하는 CLAUDE.md 파일도 생성해 줘.
-```
-```
-웹 버전 프로그램을 브라우저에서 실행해 줘.
-```
+
+강의 순서대로 입력한 프롬프트 6개(코드 생성 → 탐색기 실행 → `/init` → `#` 메모리 → 웹/데스크톱 분리 → 브라우저 실행)와 각 단계의 결과는 **[PROMPTS.md](PROMPTS.md)**에 있습니다. 요구사항은 [PRD.md](PRD.md), 실행 화면은 [SCREENSHOTS.md](SCREENSHOTS.md)에 정리했습니다.
+
 - 루트 `CLAUDE.md`에는 공통 규칙, 각 버전 폴더의 `CLAUDE.md`에는 버전별 규칙을 둔 **계층적 구조**입니다.
 - `#` 규칙에 따라 모든 파일 머리에 작성·수정 날짜와 시간이 주석으로 들어 있습니다.
 
 ## Git에서 제외되는 파일
 `Week03-DigitRecognition/.gitignore`가 실행 중에 만들어지는 파일을 제외합니다. 지워져도 다시 실행하면 새로 만들어집니다.
+
 - `desktop_version/mnist.npz` (내려받은 데이터), `desktop_version/mnist_mlp_weights.npz` (학습된 가중치)
 - `.pytest_cache/`, `__pycache__/`, `web_version/model.js.tmp`
 
@@ -180,3 +215,22 @@ pip install -r requirements.txt
 | `localhost:8000`이 이미 사용 중 | `python server.py --port 5000` |
 | 배치 파일 창이 바로 닫힘 | 명령 프롬프트에서 `.bat` 파일 이름을 직접 입력해 오류 메시지 확인 |
 | 한글 경로 오류 | `C:\AI-Application-Practice\Week03-DigitRecognition`처럼 영문 경로로 옮겨 실행 |
+
+## 시연 영상
+
+| ID | 영상 | 보여 줄 장면 (15~30초) | 같이 볼 스크린샷 | 상태 | 연결 방식 | 영상 링크 | 파일로 넣을 때 |
+|---|---|---|---|---|---|---|---|
+| V3 | 숫자 실시간 인식 (웹) | 3과 7을 그리며 획마다 예측·확률 막대가 바뀌는 모습 | [web_01_initial](screenshots/web_01_initial.png) · [web_03_digit3_live](screenshots/web_03_digit3_live.png) · [web_04_digit1](screenshots/web_04_digit1.png) | `촬영 예정` | (업로드 후 선택) | (업로드 후 입력) | `media/demo-web.mp4` |
+| V4 | 데스크톱 첫 실행 | bat 더블 클릭 → MNIST 학습 진행 → 숫자 인식 → Ctrl+Z | [desktop_01_ready](screenshots/desktop_01_ready.png) · [desktop_03_digit3_result](screenshots/desktop_03_digit3_result.png) · [desktop_04_undo_stroke](screenshots/desktop_04_undo_stroke.png) | `촬영 예정` | (업로드 후 선택) | (업로드 후 입력) | `media/demo-desktop.mp4` |
+
+영상 넣는 절차와 연결 방식은 루트 README [3장 시연 영상](../README.md#3-시연-영상)과 같습니다. GitHub 업로드 방식은 이 파일 편집 화면에 `.mp4`(H.264, 10MB 이하 권장)를 끌어다 놓아 생기는 `https://github.com/user-attachments/assets/...` 주소를 **이 줄 아래에 한 줄로** 두면 README 안에서 바로 재생됩니다. 그다음 위 표의 상태를 `완료`로 바꾸고, 맨 위 「실습 화면과 시연 영상」 표와 루트 README 3장도 같이 고칩니다.
+
+## 제출·수정 이력
+
+| 구분 | 내용 |
+|---|---|
+| 흐름 | [2주차](../Week02-Portfolio/) → **3주차(이 폴더)** → [4주차 투두 앱](../Week04-TodoApp/) |
+| 최초 제출 (2026-10-28) | 데스크톱·웹 두 버전. 강의 실습 뒤 제출 전에 데스크톱 코드 모듈 분리, 웹 `model.js` 내보내기, 일치 테스트 추가 ([PROMPTS.md](PROMPTS.md) 「실습 이후 정리」) |
+| 추가 실습 | 없음 (단독 실습) |
+| 2026-12-07 수정 | 없음 (코드 변경 없음), [CLAUDE.md](CLAUDE.md)에 문서·캡처 명령 반영 |
+| 2026-12-07 추가 | [PRD.md](PRD.md)(사후 정리), [PROMPTS.md](PROMPTS.md), 스크린샷 11장, 데스크톱 캡처 도구(`../tools/capture_desktop_week03.py`), 이 실행 가이드 |

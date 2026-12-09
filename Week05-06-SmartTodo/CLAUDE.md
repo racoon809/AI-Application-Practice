@@ -7,12 +7,15 @@
 - 목표: 매일 할 일을 기록하고 업무/개인/공부 카테고리별로 관리하는 웹 앱
 - 기술: 순수 HTML, CSS, JavaScript (프레임워크·빌드 도구 없음)
 - 실행: `week05/index.html` 또는 `week06/index.html`을 브라우저에서 열기 (서버 불필요)
-- 테스트: `node --test` (Node.js 18 이상, `tests/core.test.js`)
+- 테스트: `node --test` (Node.js 18 이상, `tests/core.test.js`, 9개)
+- 화면 다시 찍기: 저장소 루트에서 `python tools/capture_screenshots.py w5 w6` → `screenshots/w05_*.png`, `w06_*.png`
 
 ## 파일 구조
 - `core.js` — 두 화면 공통 로직 (상태, CRUD, 렌더링, 자동 분류, 다크 모드, JSON 입출력)
 - `week05/` — 모바일 중심 화면 (`index.html`, `style.css`, `ui.js`: 진행률 막대)
 - `week06/` — 데스크톱 사이드바 화면 (`index.html`, `style.css`, `ui.js`: 진행률 링, 목록 제목)
+- `tests/core.test.js` — 자동 분류·필터·정렬 단위 테스트 (DOM 없이 실행)
+- 문서: `README.md`(실행·기능), `PRD.md`(요구사항, 사후 정리), `PROMPTS.md`(5·6주차 프롬프트), `SCREENSHOTS.md` + `screenshots/`
 - 각 `index.html`은 `../core.js` → `ui.js` 순서로 불러옴
 - `ui.js`는 `window.TodoLayout = { renderOverall(pct), renderFilterTitle(filter) }` 형태로 훅만 등록
 
@@ -32,3 +35,5 @@
 - 화면에 없는 요소는 `$()` 결과를 확인한 뒤 건너뛰도록 작성 (두 레이아웃 공용)
 - 브라우저 기본 `alert/confirm` 대신 `<dialog>`와 토스트 사용
 - 파일·폴더 이름은 영문, 숫자, `-`, `_`만 사용
+- 화면 구조를 바꾸면 `SCREENSHOTS.md`와 `screenshots/`도 갱신 (파일 이름은 루트 문서에서 링크하므로 유지)
+- 필터 버튼 옆 숫자(`data-count`)는 **미완료** 개수라는 점을 유지하거나, 바꾸면 README·SCREENSHOTS 설명도 함께 고칠 것

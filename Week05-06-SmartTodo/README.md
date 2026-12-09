@@ -14,10 +14,55 @@
 
 GitHub Pages: [5주차](https://racoon809.github.io/AI-Application-Practice/Week05-06-SmartTodo/week05/) · [6주차](https://racoon809.github.io/AI-Application-Practice/Week05-06-SmartTodo/week06/)
 
+문서: [PRD.md](PRD.md)(요구사항) · [PROMPTS.md](PROMPTS.md)(프롬프트) · [SCREENSHOTS.md](SCREENSHOTS.md)(실행 화면 13장) · [CLAUDE.md](CLAUDE.md)(작업 규칙)
+
+**실습 화면과 시연 영상**
+
+| 대표 실습 화면 | 시연 영상 |
+|:---:|:---|
+| <img src="screenshots/w05_03_suggest_dialog.png" alt="자동 카테고리 분류" width="280"> | **V6 · 자동 카테고리 분류** — `촬영 예정`<br>장면: 「내일 회사 스케줄 확인」 입력 → 힌트 → 추천 창 → 자동 재분류<br>저장 경로: `Week05-06-SmartTodo/media/demo-week05.mp4` (15~30초, .mp4 H.264, 10MB 이하) |
+| <img src="screenshots/w06_01_desktop_1440.png" alt="반응형 레이아웃" width="280"> | **V7 · 반응형 레이아웃** — `촬영 예정`<br>장면: 창 폭 1440 → 1100 → 400px, 3단 → 2단 → 1단<br>저장 경로: `Week05-06-SmartTodo/media/demo-week06.mp4` (15~30초, .mp4 H.264, 10MB 이하) |
+
 1. 파일을 더블 클릭하면 기본 브라우저(Chrome·Edge 권장)에서 열립니다.
 2. 설치·서버·인터넷 연결이 필요 없습니다. (글꼴만 인터넷에서 불러오며, 오프라인이면 기본 글꼴로 표시)
 3. 처음 열면 예시 할 일 4개가 들어 있습니다. 5주차와 6주차 화면은 같은 저장 키를 쓰므로 한쪽에서 추가한 할 일이 다른 쪽에도 보입니다.
 4. 할 일은 브라우저 `localStorage`에 저장되어 새로고침해도 유지됩니다. 서버가 없으므로 다른 사용자·브라우저와 데이터가 섞이지 않습니다.
+
+## 교수님 실행 가이드 (단계별)
+
+**사전 요구사항** 웹 브라우저만 있으면 됩니다. 테스트를 돌리려면 Node.js 18 이상.
+**진입점** 5주차 [`week05/index.html`](week05/index.html) · 6주차 [`week06/index.html`](week06/index.html) (두 화면이 같은 데이터를 공유)
+
+**5주차 · 자동 카테고리 분류**
+
+1. `week05/index.html`을 엽니다. 예시 할 일 4개가 있습니다.
+2. 카테고리를 **개인**으로 둔 채 「내일 회사 스케줄 확인」을 입력 → 입력창 아래에 업무 추천(회사, 스케줄)이 나옵니다.
+3. **[추가]** → 확인 창에서 [업무(으)로 등록]을 고릅니다.
+4. 「영화 보러 가기」를 업무로, 「중간고사 공부」를 개인으로 잘못 등록한 뒤 **[🔄 자동 재분류]** → 바뀔 항목만 목록으로 나옵니다.
+5. **[⚙️ 분류 설정]**에서 켜기/끄기, 적용 방식, 내 키워드를 확인합니다.
+
+| 1. 메인 | 2. 스마트 힌트 | 3. 추천 확인 창 | 4. 자동 재분류 | 5. 분류 설정 |
+|:---:|:---:|:---:|:---:|:---:|
+| ![1](screenshots/w05_01_main.png) | ![2](screenshots/w05_02_smart_hint.png) | ![3](screenshots/w05_03_suggest_dialog.png) | ![4](screenshots/w05_04_reclassify_dialog.png) | ![5](screenshots/w05_05_settings_dialog.png) |
+
+다크 모드·모바일: [w05_06_dark_mode.png](screenshots/w05_06_dark_mode.png) · [w05_07_mobile.png](screenshots/w05_07_mobile.png)
+
+**6주차 · 데스크톱 레이아웃**
+
+1. `week06/index.html`을 넓은 창(1440px 정도)에서 엽니다. 5주차에서 추가한 할 일이 그대로 보입니다.
+2. 업무를 고른 채 「영화 보러 가기」를 추가 → 5주차와 같은 추천 창이 뜹니다.
+3. 사이드바 **[개인]** → 목록 제목이 「개인 할 일」로 바뀝니다.
+4. 창 폭을 1100px → 400px로 줄이며 3단 → 2단 → 1단 전환을 봅니다.
+
+| 1. 1440px 3단 | 2. 추천 창 | 3. 개인 필터 | 4. 1100px 2단 | 4. 400px 1단 |
+|:---:|:---:|:---:|:---:|:---:|
+| ![1](screenshots/w06_01_desktop_1440.png) | ![2](screenshots/w06_02_suggest_dialog.png) | ![3](screenshots/w06_03_filter_personal.png) | ![4](screenshots/w06_04_tablet_1100.png) | <img src="screenshots/w06_05_mobile_400.png" alt="400px" width="110"> |
+
+다크 모드: [w06_06_dark_mode.png](screenshots/w06_06_dark_mode.png)
+
+> **필터 옆 숫자는 남은(미완료) 할 일 수입니다.** 할 일 4개 중 1개를 끝낸 상태에서는 [전체] 옆에 3이 표시됩니다. 의도된 동작이며 그대로 두었습니다.
+
+**테스트 (선택)** 이 폴더에서 `node --test` → **9 pass**
 
 ## 주요 기능
 
@@ -63,6 +108,8 @@ GitHub Pages: [5주차](https://racoon809.github.io/AI-Application-Practice/Week
 Week05-06-SmartTodo/
 ├── README.md          이 문서
 ├── CLAUDE.md          /init 으로 생성 후 프로젝트 규칙 추가
+├── PRD.md · PROMPTS.md            요구사항 · 프롬프트 기록
+├── SCREENSHOTS.md · screenshots/  실행 화면 (w05_*.png, w06_*.png)
 ├── core.js            ★ 공통 로직 — 저장, 자동 분류(5주차), CRUD, 렌더링, 다이얼로그, 단축키
 ├── tests/
 │   └── core.test.js   자동 분류·필터·정렬 테스트 9개 (node --test)
@@ -100,44 +147,7 @@ Node.js 18 이상이면 따로 설치할 것이 없습니다. README의 확인 �
 
 ## 실습 기록
 
-### 4주차 · 단계별 프롬프트로 기본 앱 제작
-결과물: [`Week04-TodoApp/`](../Week04-TodoApp/) — 카테고리·우선순위, 진행률 대시보드, 더블 클릭 수정, 드래그 정렬, 다크 모드, 실행 취소 토스트, JSON 내보내기/가져오기
-
-claude.ai에서 PRD를 만들고 아래 프롬프트로 5단계로 나눈 뒤, Claude Code에서 순서대로 실행했습니다.
-```
-이 PRD를 클로드 코드에서 사용할 단계별 프롬프트로 변환해 줘. 5개의 핵심 단계로 정리해서 각 단계마다 명확한 지시 사항을 만들어 줘.
-```
-1. 기본 구조 및 핵심 기능 (추가·완료·삭제)
-2. 카테고리 기능 및 UI 개선 (업무/개인/공부)
-3. 진행률 대시보드, 더블 클릭 수정
-4. 다크 모드, 완료 항목 일괄 삭제, 단축키
-5. 정렬 옵션, 오늘의 격언, JSON 내보내기/가져오기
-
-사용한 명령어: `/init`(CLAUDE.md 생성), `/status`(상태 확인), `/model`(모델 선택), `/help`(명령어 목록)
-
-### 5주차 · 작업 재개와 자동 카테고리 분류
-```bash
-claude --resume        # 이전 대화 목록에서 골라 이어서 작업 (최근 대화는 claude -c)
-```
-```
-현재 할 일 관리 앱에 키워드 기반 자동 카테고리 분류 기능을 추가해 줘.
-```
-- `Shift + Tab` 으로 자동 승인 모드 전환
-- `/context` 로 컨텍스트 사용량 확인, `/compact` 로 대화 요약·압축
-
-### 6주차 · 캡처 이미지로 데스크톱 UI 개선
-앱 화면을 캡처해 `화면캡처.png`로 저장하고 Claude Code 창에 끌어 놓은 뒤 요청했습니다.
-```
-[Image #1] 현재 디자인은 모바일에 최적화되어 있는 것 같아. 데스크톱 환경에서도 전체 화면에서 UI를 볼 수 있도록 디자인을 수정해 줘. 수정한 디자인은 'web_version'이라는 새로운 폴더를 생성한 뒤, 그곳에 저장해 줘.
-```
-`@` 참조로 점검
-```
-@script.js 파일에서 다크 모드 관련 함수를 찾고 설명해 줘.
-@web_version 폴더에 있는 파일들을 분석해서 할 일 관리 앱이 데스크톱 환경에 최적화되었는지 확인해 줘.
-```
-- `/config` 설정 확인, `/doctor` 환경 진단, `/export` → `todo-app-conversation.txt` 로 대화 저장
-
-> 위 프롬프트는 실습 당시 그대로입니다. 제출 전 정리하면서 `web_version/`은 `week06/`으로, 5주차 화면은 `week05/`로 옮겼고, 두 화면이 복사해 쓰던 `script.js`는 공통 `core.js`와 화면별 `ui.js`로 나눴습니다.
+5주차(작업 재개·자동 분류)와 6주차(이미지 입력·데스크톱 레이아웃)에 입력한 프롬프트와 사용한 명령어는 **[PROMPTS.md](PROMPTS.md)**에, 요구사항은 [PRD.md](PRD.md)에, 실행 화면은 [SCREENSHOTS.md](SCREENSHOTS.md)에 정리했습니다. 바탕이 된 4주차 앱은 [Week04-TodoApp](../Week04-TodoApp/)입니다.
 
 ## 테스트 체크리스트
 - [ ] '내일 회사 스케줄 확인' 입력 → 업무 추천
@@ -147,3 +157,23 @@ claude --resume        # 이전 대화 목록에서 골라 이어서 작업 (최
 - [ ] `node --test` → 9개 통과
 
 > 수정할 때: 두 화면에 공통인 기능은 `core.js` 한 곳만 고치면 됩니다. 한 화면에만 있는 표시는 그 폴더의 `ui.js`에 둡니다.
+
+## 시연 영상
+
+| ID | 영상 | 보여 줄 장면 (15~30초) | 같이 볼 스크린샷 | 상태 | 연결 방식 | 영상 링크 | 파일로 넣을 때 |
+|---|---|---|---|---|---|---|---|
+| V6 | 자동 카테고리 분류 | 「내일 회사 스케줄 확인」 입력 → 힌트 → 추천 창 → 자동 재분류 | [w05_02_smart_hint](screenshots/w05_02_smart_hint.png) · [w05_03_suggest_dialog](screenshots/w05_03_suggest_dialog.png) · [w05_04_reclassify_dialog](screenshots/w05_04_reclassify_dialog.png) | `촬영 예정` | (업로드 후 선택) | (업로드 후 입력) | `media/demo-week05.mp4` |
+| V7 | 반응형 레이아웃 | 창 폭 1440 → 1100 → 400px, 3단 → 2단 → 1단 | [w06_01_desktop_1440](screenshots/w06_01_desktop_1440.png) · [w06_04_tablet_1100](screenshots/w06_04_tablet_1100.png) · [w06_05_mobile_400](screenshots/w06_05_mobile_400.png) | `촬영 예정` | (업로드 후 선택) | (업로드 후 입력) | `media/demo-week06.mp4` |
+
+영상 넣는 절차와 연결 방식은 루트 README [3장 시연 영상](../README.md#3-시연-영상)과 같습니다. GitHub 업로드 방식은 이 파일 편집 화면에 `.mp4`(H.264, 10MB 이하 권장)를 끌어다 놓아 생기는 `https://github.com/user-attachments/assets/...` 주소를 **이 줄 아래에 한 줄로** 두면 README 안에서 바로 재생됩니다. 그다음 위 표의 상태를 `완료`로 바꾸고, 맨 위 「실습 화면과 시연 영상」 표와 루트 README 3장도 같이 고칩니다.
+
+## 제출·수정 이력
+
+| 구분 | 내용 |
+|---|---|
+| 흐름 | [4주차](../Week04-TodoApp/) → **5주차 → 6주차(이 폴더)** → [7·8주차 퀴즈](../Week07-08-QuizGame/) |
+| 최초 제출 (2026-10-28) | 5주차 자동 분류 화면 + 6주차 데스크톱 화면 + 공통 `core.js` + 테스트 9개 |
+| 추가 실습 | **4주차 앱의 확장판.** 5주차는 기능 추가, 6주차는 5주차 화면을 데스크톱용으로 바꾼 실습. 제출 전에 복사본이던 6주차 `script.js`를 공통 `core.js` + 화면별 `ui.js`로 정리 |
+| 2026-12-07 수정 | 없음 (코드 변경 없음), [CLAUDE.md](CLAUDE.md)에 문서·캡처 명령 반영 |
+| 2026-12-07 추가 | [PRD.md](PRD.md)(사후 정리), [PROMPTS.md](PROMPTS.md), 스크린샷 13장, 이 실행 가이드 |
+| 2026-12-08 수정 | **보안 수정** — JSON 가져오기로 들어온 `id`가 [자동 재분류] 창에서 HTML로 해석되던 문제. [`core.js`](core.js)에서 재분류 목록의 값을 속성(`dataset`)으로만 넣고, 가져오는 `id`는 숫자만 받도록 변경 (문자열 id는 원래 재분류도 동작하지 않던 버그). 5·6주차가 같은 `core.js`를 써서 두 화면에 함께 적용 |

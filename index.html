@@ -1,0 +1,138 @@
+<!doctype html>
+<!--
+  File    : index.html (repository root)
+  Created : 2026-12-08 (KST, UTC+09:00)
+  Purpose : GitHub Pages landing page for https://racoon809.github.io/AI-Application-Practice/
+            The repository root had no index.html, so the root deployment address
+            returned 404 (.nojekyll turns off README rendering). This page lists the
+            8 weekly practices with their screenshots and links. Plain HTML/CSS,
+            run links are relative (also work from file://); .md links point to
+            GitHub so Markdown is rendered instead of shown as raw text.
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인공지능활용실습 1~8주차 · 서승하</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1d2433; --muted:#5b6475; --line:#dde1e8; --accent:#2457d6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14171d; --card:#1d2129; --ink:#e7eaf0; --muted:#a2abbb; --line:#2c323d; --accent:#7aa2ff; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+         background:var(--bg); color:var(--ink); line-height:1.6; }
+  header, main, footer { max-width:1120px; margin:0 auto; padding:0 20px; }
+  header { padding-top:40px; }
+  h1 { font-size:1.8rem; margin:0 0 4px; }
+  .sub { color:var(--muted); margin:0 0 16px; }
+  .meta { display:flex; flex-wrap:wrap; gap:8px 16px; font-size:.92rem; color:var(--muted); margin-bottom:28px; }
+  a { color:var(--accent); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:18px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; }
+  .card img { width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top; border-bottom:1px solid var(--line); background:#ddd; }
+  .body { padding:14px 16px 16px; display:flex; flex-direction:column; gap:6px; flex:1; }
+  .wk { font-size:.8rem; font-weight:700; color:var(--accent); letter-spacing:.02em; }
+  .card h2 { font-size:1.08rem; margin:0; }
+  .card p { margin:0; color:var(--muted); font-size:.92rem; }
+  .links { margin-top:auto; padding-top:8px; display:flex; flex-wrap:wrap; gap:8px; }
+  .btn { display:inline-block; padding:6px 12px; border-radius:8px; border:1px solid var(--line); text-decoration:none; font-size:.9rem; }
+  .btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .note { font-size:.85rem; color:var(--muted); }
+  footer { padding:32px 20px 48px; color:var(--muted); font-size:.88rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>인공지능활용실습 1~8주차</h1>
+  <p class="sub">국립목포대학교 · Claude와 Claude Code로 진행한 바이브 코딩 실습 결과물</p>
+  <div class="meta">
+    <span>서승하 (243441) · 컴퓨터공학과 3학년</span>
+    <a href="https://github.com/racoon809/AI-Application-Practice">GitHub 저장소 (README·실행 가이드)</a>
+    <a href="https://github.com/racoon809/AI-Application-Practice/blob/main/SCREENSHOTS.md">실행 화면 갤러리</a>
+  </div>
+</header>
+
+<main class="grid">
+  <article class="card">
+    <img src="Week01-StartPage/screenshots/01_main_light.png" alt="1주차 시작 홈페이지 화면" loading="lazy">
+    <div class="body">
+      <span class="wk">1주차</span>
+      <h2>나만의 시작 홈페이지</h2>
+      <p>시계 · 구글 검색 · 날씨 · 기술 뉴스 · 오늘의 할 일 · 다크 모드</p>
+      <div class="links"><a class="btn primary" href="Week01-StartPage/">실행하기</a><a class="btn" href="https://github.com/racoon809/AI-Application-Practice/blob/main/Week01-StartPage/SCREENSHOTS.md">실행 화면</a></div>
+    </div>
+  </article>
+  <article class="card">
+    <img src="Week02-Portfolio/screenshots/01_hero.png" alt="2주차 마케팅 포트폴리오 화면" loading="lazy">
+    <div class="body">
+      <span class="wk">2주차</span>
+      <h2>마케팅 포트폴리오</h2>
+      <p>PRD(5W1H) 기반 9개 섹션 · Before/After 차트 · 케이스 필터 · 문의 폼 검증</p>
+      <div class="links"><a class="btn primary" href="Week02-Portfolio/">실행하기</a><a class="btn" href="https://github.com/racoon809/AI-Application-Practice/blob/main/Week02-Portfolio/SCREENSHOTS.md">실행 화면</a></div>
+    </div>
+  </article>
+  <article class="card">
+    <img src="Week03-DigitRecognition/screenshots/web_03_digit3_live.png" alt="3주차 손글씨 숫자 인식 웹 화면" loading="lazy">
+    <div class="body">
+      <span class="wk">3주차</span>
+      <h2>손글씨 숫자 인식</h2>
+      <p>MNIST 신경망(784→128→10) · 획마다 실시간 예측 · 데스크톱(Tkinter)·웹 두 버전</p>
+      <div class="links"><a class="btn primary" href="Week03-DigitRecognition/web_version/">웹 버전 실행</a><a class="btn" href="https://github.com/racoon809/AI-Application-Practice/blob/main/Week03-DigitRecognition/SCREENSHOTS.md">실행 화면</a></div>
+      <p class="note">데스크톱 버전은 Python이 필요해 웹에서는 실행되지 않습니다 (저장소 README 3단계).</p>
+    </div>
+  </article>
+  <article class="card">
+    <img src="Week04-TodoApp/screenshots/02_tasks_dashboard.png" alt="4주차 할 일 관리 앱 화면" loading="lazy">
+    <div class="body">
+      <span class="wk">4주차</span>
+      <h2>할 일 관리 앱 My Tasks</h2>
+      <p>카테고리·우선순위 · 진행률 대시보드 · 새로고침 후 유지 · JSON 백업</p>
+      <div class="links"><a class="btn primary" href="Week04-TodoApp/">실행하기</a><a class="btn" href="https://github.com/racoon809/AI-Application-Practice/blob/main/Week04-TodoApp/SCREENSHOTS.md">실행 화면</a></div>
+    </div>
+  </article>
+  <article class="card">
+    <img src="Week05-06-SmartTodo/screenshots/w05_03_suggest_dialog.png" alt="5주차 자동 카테고리 분류 화면" loading="lazy">
+    <div class="body">
+      <span class="wk">5주차</span>
+      <h2>자동 카테고리 분류</h2>
+      <p>키워드 점수로 카테고리 추천 · 추천 확인 창 · 자동 재분류 · 분류 설정</p>
+      <div class="links"><a class="btn primary" href="Week05-06-SmartTodo/week05/">실행하기</a><a class="btn" href="https://github.com/racoon809/AI-Application-Practice/blob/main/Week05-06-SmartTodo/SCREENSHOTS.md">실행 화면</a></div>
+    </div>
+  </article>
+  <article class="card">
+    <img src="Week05-06-SmartTodo/screenshots/w06_01_desktop_1440.png" alt="6주차 데스크톱 레이아웃 화면" loading="lazy">
+    <div class="body">
+      <span class="wk">6주차</span>
+      <h2>데스크톱 레이아웃</h2>
+      <p>사이드바 | 목록 | 대시보드 3단 · 폭에 따라 2단·1단 · 5주차와 데이터 공유</p>
+      <div class="links"><a class="btn primary" href="Week05-06-SmartTodo/week06/">실행하기</a><a class="btn" href="https://github.com/racoon809/AI-Application-Practice/blob/main/Week05-06-SmartTodo/SCREENSHOTS.md">실행 화면</a></div>
+    </div>
+  </article>
+  <article class="card">
+    <img src="Week07-08-QuizGame/screenshots/03_feedback_correct.png" alt="7주차 상식 퀴즈 화면" loading="lazy">
+    <div class="body">
+      <span class="wk">7주차</span>
+      <h2>상식 퀴즈 + 검증 가이드라인</h2>
+      <p>4개 분야 40문제 · 즉시 해설 · TOP 10 · 할루시네이션 교차 검증 가이드라인</p>
+      <div class="links"><a class="btn primary" href="Week07-08-QuizGame/">실행하기</a><a class="btn" href="https://github.com/racoon809/AI-Application-Practice/blob/main/Week07-08-QuizGame/SCREENSHOTS.md">실행 화면</a></div>
+    </div>
+  </article>
+  <article class="card">
+    <img src="Week07-08-QuizGame/screenshots/05_speed_timer_hint.png" alt="8주차 스피드 퀴즈 화면" loading="lazy">
+    <div class="body">
+      <span class="wk">8주차</span>
+      <h2>게임 확장 + 커스텀 명령어</h2>
+      <p>스피드(15초·힌트)·카테고리 모드 · <code>/quiz-validate</code> · <code>/quiz-range</code> · <code>/quiz-add</code></p>
+      <div class="links"><a class="btn primary" href="Week07-08-QuizGame/">게임 실행 (모드 선택)</a><a class="btn" href="https://github.com/racoon809/AI-Application-Practice/blob/main/Week07-08-QuizGame/.claude/commands/quiz-validate.md">명령어 파일</a></div>
+      <p class="note">커스텀 명령어는 Claude Code(터미널)에서 실행합니다.</p>
+    </div>
+  </article>
+</main>
+
+<footer>
+  화면은 2026-12-07에 각 앱을 실제로 실행해 캡처했습니다. 자세한 실행 방법·검증 결과는
+  <a href="https://github.com/racoon809/AI-Application-Practice#readme">저장소 README</a>에 있습니다.
+</footer>
+</body>
+</html>

@@ -26,3 +26,10 @@ todos-*.json
 
 # 테스트 캐시
 .pytest_cache/
+
+# Node.js (테스트는 내장 러너만 사용하므로 설치 폴더가 생기면 제외)
+node_modules/
+
+# Playwright 캡처·테스트 부산물 (스크린샷 원본은 각 주차 screenshots/에 커밋)
+test-results/
+playwright-report/

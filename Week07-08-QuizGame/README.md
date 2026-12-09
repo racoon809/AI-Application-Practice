@@ -15,6 +15,45 @@
 
 GitHub Pages: https://racoon809.github.io/AI-Application-Practice/Week07-08-QuizGame/
 
+문서: [PRD.md](PRD.md)(요구사항) · [PROMPTS.md](PROMPTS.md)(프롬프트) · [SCREENSHOTS.md](SCREENSHOTS.md)(실행 화면 9장) · [CLAUDE.md](CLAUDE.md)(가이드라인·작업 규칙)
+
+**실습 화면과 시연 영상**
+
+| 대표 실습 화면 | 시연 영상 |
+|:---:|:---|
+| <img src="screenshots/03_feedback_correct.png" alt="퀴즈 플레이" width="280"> | **V8 · 퀴즈 플레이** — `촬영 예정`<br>장면: 정답·오답 해설 → 스피드 15초·힌트 → 결과·TOP 10<br>저장 경로: `Week07-08-QuizGame/media/demo-quiz.mp4` (15~30초, .mp4 H.264, 10MB 이하) |
+| <img src="screenshots/07_result_ranking.png" alt="커스텀 명령어" width="280"> | **V9 · 커스텀 명령어** — `촬영 예정`<br>장면: 터미널에서 /quiz-range 1 20 → /quiz-add 한국사 medium 미리보기 → node --test<br>※ 명령어는 터미널에서 동작해 캡처가 없어, 왼쪽은 8주차 게임 결과 화면입니다.<br>저장 경로: `Week07-08-QuizGame/media/demo-commands.mp4` (15~30초, .mp4 H.264, 10MB 이하) |
+
+## 교수님 실행 가이드 (단계별)
+
+**사전 요구사항** 게임은 웹 브라우저만 있으면 됩니다. 8주차 커스텀 명령어는 Claude Code, 데이터 테스트는 Node.js 18 이상이 필요합니다.
+**진입점** [`index.html`](index.html) · [GitHub Pages](https://racoon809.github.io/AI-Application-Practice/Week07-08-QuizGame/) · 명령어 [`.claude/commands/`](.claude/commands/)
+
+**7주차 · 기본 게임**
+
+1. `index.html`을 열고 이름을 입력한 뒤 **클래식** → **[게임 시작]**.
+2. 보기를 클릭하거나 `1`~`4`를 누르면 정답/오답과 해설이 바로 나옵니다.
+3. **[다음 문제]**로 넘어가며 몇 문제 풉니다.
+
+| 1. 시작 화면 | 1. 문제 화면 | 2. 정답 해설 | 2. 오답 해설 |
+|:---:|:---:|:---:|:---:|
+| ![1](screenshots/01_start.png) | ![2](screenshots/02_question_classic.png) | ![3](screenshots/03_feedback_correct.png) | ![4](screenshots/04_feedback_wrong.png) |
+
+**8주차 · 게임 확장**
+
+4. **스피드 퀴즈** → 15초 막대가 줄어들고, **[힌트]**(`H`)를 쓰면 5점이 깎입니다.
+5. **카테고리 도전** → 분야를 골라 10문제를 끝까지 풉니다.
+6. 결과 화면에서 점수·정답률·분야별 결과와 TOP 10을 확인합니다.
+
+| 4. 스피드 퀴즈 | 5. 카테고리 선택 | 6. 결과와 TOP 10 | 다크 모드 | 모바일 |
+|:---:|:---:|:---:|:---:|:---:|
+| ![5](screenshots/05_speed_timer_hint.png) | ![6](screenshots/06_category_mode_select.png) | ![7](screenshots/07_result_ranking.png) | ![8](screenshots/08_dark_mode_result.png) | <img src="screenshots/09_mobile_question.png" alt="모바일" width="110"> |
+
+**8주차 · 커스텀 명령어 (Claude Code)**
+
+7. 이 폴더에서 `claude` 실행 → `/quiz-validate` → `/quiz-range 1 20` → `/quiz-add 한국사 medium` (미리보기 확인 후 추가, 끝나면 `node --test`)
+8. 테스트 (선택): 이 폴더에서 `node --test` → **6 pass**
+
 ## 게임 규칙
 
 | 모드 | 문제 | 규칙 |
@@ -75,6 +114,9 @@ Week07-08-QuizGame/
 ├── style.css                  시험지 + OMR 답안지 디자인, 다크 모드
 ├── script.js                  ★ 8주차 게임 모드 3종, 타이머, 힌트, 순위
 ├── quiz-data.js               40문제 데이터
+├── tests/quiz-data.test.js    문제 데이터 형식·분포 테스트 6개 (node --test)
+├── PRD.md · PROMPTS.md        요구사항 · 프롬프트 기록
+├── SCREENSHOTS.md · screenshots/  실행 화면
 └── .claude/
     └── commands/              ★ 8주차 커스텀 명령어
         ├── quiz-validate.md
@@ -86,64 +128,7 @@ Week07-08-QuizGame/
 
 ## 실습 기록
 
-### 7주차 · 할루시네이션 없는 AI 콘텐츠
-1. claude.ai에서 PRD 작성
-```
-상식 퀴즈 게임을 만들려고 해. PRD를 작성해 줘.
-
-게임 규칙:
-- 4지선다 객관식 퀴즈
-- 카테고리: 한국사, 과학, 지리, 일반상식
-- 각 카테고리별 10문제씩 총 40문제
-- 정답/오답 즉시 피드백
-- 최종 점수 및 순위 기록
-```
-```
-상식 퀴즈 게임을 클로드 코드로 구현할 수 있도록 PRD를 바탕으로 3단계 프롬프트를 정리해 줘.
-```
-2. `AI-Application-Practice/Week07-08-QuizGame`에서 `claude` → `/init` → 1단계 프롬프트 실행 → `index.html`로 테스트
-3. `/memory` → **Project memory** → CLAUDE.md에 교차 검증 가이드라인 추가
-```
-현재 프로젝트의 CLAUDE.md 내용을 확인해 줘.
-```
-4. `/clear`로 대화를 지운 뒤 가이드라인만으로 다시 점검
-```
-지금까지 만든 문제를 방금 저장한 가이드라인을 참고해서 점검해 줘. 가이드라인에 맞지 않은 퀴즈와 정답이 있다면 이에 맞게 수정해 줘.
-```
-> `/compact`는 대화를 요약해 남기고, `/clear`는 대화를 완전히 지웁니다. 규칙은 CLAUDE.md에 있으므로 `/clear` 후에도 유지됩니다.
-
-### 8주차 · 게임 확장과 커스텀 명령어
-- 2단계 프롬프트로 게임 모드 3종 추가 (스피드 퀴즈 15초, 힌트 감점)
-- 명령어 폴더와 명령어 파일 생성에 사용한 프롬프트
-```
-현재 프로젝트에 커스텀 명령어 폴더를 만들어 줘. .claude/commands 디렉터리를 생성하고 구조를 보여줘.
-```
-```
-.claude/commands/quiz-validate.md 파일을 만들어 줘. 퀴즈 문제 중에서 '가장', '최초', '최대' 같은 최상급 표현이 있는지 찾아서 목록으로 보여줘.
-```
-```
-.claude/commands/quiz-validate.md를 다음과 같이 수정해 줘.
-
-사용자가 카테고리를 지정하면 해당 카테고리의 문제만 검증하고,
-지정하지 않으면 전체 문제를 검증해 줘.
-$ARGUMENTS에 입력된 값을 카테고리로 사용하면 돼.
-
-검증할 때는 '가장', '최초', '최대' 같은 모호한 표현이 있는지 찾아서
-어떤 기준을 명시해야 하는지 알려 줘.
-```
-```
-.claude/commands/quiz-range.md를 생성해.
-
-$1번부터 $2번까지의 문제를 검토하는 기능을 만들어 줘.
-문제의 난이도와 정답 분포를 확인하게 해 줘.
-```
-```
-.claude/commands/quiz-add.md를 생성해.
-
-새 퀴즈를 추가하는 명령어를 만들어 줘.
-$1은 카테고리, $2는 난이도로 받아서 처리해.
-기존 퀴즈들과 같은 형식으로 만들고, 검증 가이드라인을 꼭 지키게 해 줘.
-```
+7주차(PRD → 3단계 프롬프트, `/memory`로 교차 검증 가이드라인 저장, `/clear` 후 재점검)와 8주차(게임 모드 확장, 커스텀 명령어 작성)에 입력한 프롬프트 원문은 **[PROMPTS.md](PROMPTS.md)**에, 요구사항은 [PRD.md](PRD.md)에, 실행 화면은 [SCREENSHOTS.md](SCREENSHOTS.md)에 정리했습니다.
 
 ## 테스트 체크리스트
 - [ ] 클래식 모드에서 네 분야 문제가 순서대로 나옴
@@ -151,3 +136,23 @@ $1은 카테고리, $2는 난이도로 받아서 처리해.
 - [ ] 스피드 퀴즈: 15초 타이머, 시간 초과 시 오답, 힌트 -5점
 - [ ] 게임 종료 후 점수·정답률·분야별 결과·TOP 10 순위 표시
 - [ ] Claude Code에서 `/quiz-validate`, `/quiz-range 1 20`, `/quiz-add 한국사 medium` 실행
+- [ ] `node --test` → 6개 통과 (문제를 추가·수정한 뒤에도 실행)
+
+## 시연 영상
+
+| ID | 영상 | 보여 줄 장면 (15~30초) | 같이 볼 스크린샷 | 상태 | 연결 방식 | 영상 링크 | 파일로 넣을 때 |
+|---|---|---|---|---|---|---|---|
+| V8 | 퀴즈 플레이 | 정답·오답 해설 → 스피드 15초·힌트 → 결과·TOP 10 | [03_feedback_correct](screenshots/03_feedback_correct.png) · [05_speed_timer_hint](screenshots/05_speed_timer_hint.png) · [07_result_ranking](screenshots/07_result_ranking.png) | `촬영 예정` | (업로드 후 선택) | (업로드 후 입력) | `media/demo-quiz.mp4` |
+| V9 | 커스텀 명령어 | 터미널에서 /quiz-range 1 20 → /quiz-add 한국사 medium 미리보기 → node --test | [06_category_mode_select](screenshots/06_category_mode_select.png) · [07_result_ranking](screenshots/07_result_ranking.png) | `촬영 예정` | (업로드 후 선택) | (업로드 후 입력) | `media/demo-commands.mp4` |
+
+영상 넣는 절차와 연결 방식은 루트 README [3장 시연 영상](../README.md#3-시연-영상)과 같습니다. GitHub 업로드 방식은 이 파일 편집 화면에 `.mp4`(H.264, 10MB 이하 권장)를 끌어다 놓아 생기는 `https://github.com/user-attachments/assets/...` 주소를 **이 줄 아래에 한 줄로** 두면 README 안에서 바로 재생됩니다. 그다음 위 표의 상태를 `완료`로 바꾸고, 맨 위 「실습 화면과 시연 영상」 표와 루트 README 3장도 같이 고칩니다.
+
+## 제출·수정 이력
+
+| 구분 | 내용 |
+|---|---|
+| 흐름 | [5·6주차](../Week05-06-SmartTodo/) → **7주차 → 8주차(이 폴더)** — 과목 최종 과제 |
+| 최초 제출 (2026-10-28) | 퀴즈 40문제 + 교차 검증 가이드라인(CLAUDE.md) + 게임 모드 3종 + 커스텀 명령어 3개 |
+| 추가 실습 | **8주차가 7주차 게임의 확장판.** 스피드·카테고리 모드를 더하고, 7주차 가이드라인 점검을 명령어로 자동화 |
+| 2026-12-07 수정 | `.claude/commands/quiz-add.md`에 마지막 검증 단계(`node --test`) 추가 |
+| 2026-12-07 추가 | **`tests/quiz-data.test.js` 6개**, [PRD.md](PRD.md)(**복원 정리**), [PROMPTS.md](PROMPTS.md), 스크린샷 9장, 이 실행 가이드 |

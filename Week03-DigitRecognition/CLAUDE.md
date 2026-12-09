@@ -1,4 +1,4 @@
-<!-- Created: 2026-09-23 10:00 (KST, UTC+09:00) | Updated: 2026-10-28 12:50 (KST, UTC+09:00) - folder renamed to Week03-DigitRecognition, desktop code split into preprocess/model/gui -->
+<!-- Created: 2026-09-23 10:00 (KST, UTC+09:00) | Updated: 2026-12-07 (KST, UTC+09:00) - docs (PRD/PROMPTS/SCREENSHOTS), screenshots/ and capture commands added to the structure -->
 # Week03-DigitRecognition - Handwritten Digit Recognition
 
 Handwritten digit recognition project for lecture 3 of the AI Practice
@@ -26,6 +26,11 @@ use the lecture's labels ([Recognize], [Clear], `Predicted Digit`,
 - Web: double-click `web_version/run_web_server.bat`
   or `cd web_version` -> `python server.py` -> http://localhost:8000
   (the browser opens by itself)
+- Screenshots (from the repository root):
+  web `python tools/capture_screenshots.py w3`;
+  desktop `xvfb-run -a python tools/capture_desktop_week03.py`
+  (add `--use-web-weights` when MNIST cannot be downloaded; it converts
+  `web_version/model.js` in a temporary copy, the folder is not changed)
 
 ## Tech Stack
 - Python 3.10+ on Windows (reference environment)
@@ -37,6 +42,12 @@ use the lecture's labels ([Recognize], [Clear], `Predicted Digit`,
 ```
 Week03-DigitRecognition/
 ├── CLAUDE.md                        <- common rules (this file)
+├── README.md                        <- how to run (Korean, for graders)
+├── PRD.md                           <- requirements (written afterwards)
+├── PROMPTS.md                       <- prompts used in the lecture
+├── SCREENSHOTS.md                   <- screenshots with check points
+├── TROUBLESHOOTING.md               <- step-by-step fixes for Windows
+├── screenshots/                     <- desktop_*.png, web_*.png
 ├── requirements.txt                 <- libraries for both versions
 ├── pytest.ini                       <- runs both test folders
 ├── .gitignore                       <- generated caches are not committed
@@ -83,6 +94,9 @@ Shared pipeline (both versions):
 - Keep the preprocessing the same in both versions; `tests/test_parity.py`
   checks it (centroid within 0.5 px, mean pixel difference < 0.04, same
   predicted digit)
+- Update the matching CLAUDE.md when a feature, command or setting changes
+- When the window or the page changes, recapture `screenshots/` and update
+  `SCREENSHOTS.md` (keep file names; they are linked from the root docs)
 
 ## Why two training pipelines
 The desktop app trains its own NumPy network so it runs with only NumPy +
@@ -91,7 +105,6 @@ trains with scikit-learn on the server and exports the weights to
 `model.js`, so the page can predict with no install and no server (GitHub
 Pages). Both feed the network the same 28x28 input, which the parity test
 verifies.
-- Update the matching CLAUDE.md when a feature, command or setting changes
 
 ## Memory
 - 앞으로 만드는 모든 파일은 날짜와 시간을 주석으로 표시해 줘.
